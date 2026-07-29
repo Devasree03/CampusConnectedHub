@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Attendance - Campus Connect Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="admin-dashboard.html">
+                <i class="bi bi-mortarboard-fill text-gold me-2 fs-3"></i>
+                <span class="fw-bold tracking-tight">CAMPUS <span class="text-gold">CONNECT HUB</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item ms-2 dropdown">
+                        <a class="nav-link dropdown-toggle text-gold px-3 fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="nav-user-dropdown">
+                            <i class="bi bi-person-circle me-1"></i> Admin Portal
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2 text-primary"></i> Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#" id="nav-logout"><i class="bi bi-box-arrow-left me-2"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar d-flex flex-column py-4">
+            <div class="px-4 mb-4">
+                <h5 class="text-gold mb-0"><i class="bi bi-shield-lock-fill me-2"></i>Admin Console</h5>
+                <span class="small text-muted" id="sidebar-admin-name">admin@campusconnect.edu</span>
+            </div>
+            <div class="nav flex-column nav-pills w-100">
+                <a class="nav-link" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+                <a class="nav-link" href="admin-events.html"><i class="bi bi-calendar-event me-2"></i> Manage Events</a>
+                <a class="nav-link active" href="admin-attendance.html"><i class="bi bi-check2-square me-2"></i> Attendance</a>
+                <a class="nav-link" href="admin-clubs.html"><i class="bi bi-people me-2"></i> Manage Clubs</a>
+                <a class="nav-link" href="admin-announcements.html"><i class="bi bi-megaphone me-2"></i> Announcements</a>
+                <a class="nav-link" href="admin-opportunities.html"><i class="bi bi-briefcase me-2"></i> Opportunities</a>
+                <a class="nav-link" href="admin-users.html"><i class="bi bi-person-gear me-2"></i> Manage Users</a>
+                <a class="nav-link" href="admin-dept-admins.html" id="side-link-dept-admins"><i class="bi bi-shield-lock me-2"></i> Dept Admins</a>
+                <a class="nav-link" href="admin-event-approvals.html" id="side-link-event-approvals"><i class="bi bi-check-circle-fill me-2"></i> Event Approvals</a>
+                <a class="nav-link" href="admin-event-feedback.html" id="side-link-event-feedback"><i class="bi bi-star-fill me-2"></i> Event Feedback</a>
+                <a class="nav-link text-danger mt-auto" href="#" onclick="logoutAdmin(); return false;"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
+            </div>
+        </aside>
+        
+        <!-- Content -->
+        <main class="dashboard-content w-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark-blue fw-extrabold mb-1"><i class="bi bi-check2-square text-gold me-2"></i>Event Attendance Management</h2>
+                    <p class="text-muted mb-0">Select an event to view registered students and mark attendance as Present or Absent.</p>
+                </div>
+            </div>
+
+            <!-- Event Selector & Search -->
+            <div class="card border-0 shadow-sm rounded-lg mb-4">
+                <div class="card-body py-3">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-7">
+                            <label class="form-label small fw-bold mb-1"><i class="bi bi-calendar-event me-1"></i>Select Event</label>
+                            <select class="form-select" id="select-attendance-event">
+                                <option value="" disabled selected>Loading events...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small fw-bold mb-1"><i class="bi bi-search me-1"></i>Search Student</label>
+                            <input type="text" class="form-control" id="search-attendance-student" placeholder="Search by name, register number...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Metrics Row -->
+            <div class="row g-3 mb-4" id="attendance-stats-row" style="display: none;">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-lg p-3 bg-white text-center">
+                        <span class="text-muted small fw-semibold">Total Registered</span>
+                        <h3 class="fw-bold text-dark-blue mb-0 mt-1" id="metric-registered">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-lg p-3 bg-white text-center border-start border-success border-4">
+                        <span class="text-success small fw-semibold">Total Present</span>
+                        <h3 class="fw-bold text-success mb-0 mt-1" id="metric-present">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-lg p-3 bg-white text-center border-start border-danger border-4">
+                        <span class="text-danger small fw-semibold">Total Absent</span>
+                        <h3 class="fw-bold text-danger mb-0 mt-1" id="metric-absent">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-lg p-3 bg-white text-center border-start border-warning border-4">
+                        <span class="text-warning small fw-semibold">Unmarked</span>
+                        <h3 class="fw-bold text-warning mb-0 mt-1" id="metric-unmarked">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registered Students Attendance Table -->
+            <div class="card border-0 shadow-sm rounded-lg">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-dark-blue fw-bold" id="attendance-table-title"><i class="bi bi-people-fill text-gold me-2"></i>Registered Students List</h5>
+                    <div class="d-flex gap-2" id="bulk-attendance-actions" style="display: none;">
+                        <button class="btn btn-sm btn-outline-success" onclick="markAllAttendance('PRESENT')"><i class="bi bi-check-all me-1"></i> Mark All Present</button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="markAllAttendance('ABSENT')"><i class="bi bi-x-circle me-1"></i> Mark All Absent</button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">#</th>
+                                    <th>Student Name</th>
+                                    <th>Register Number</th>
+                                    <th>Department</th>
+                                    <th>Year</th>
+                                    <th>Status</th>
+                                    <th>Marked Detail</th>
+                                    <th class="text-end pe-4">Mark Attendance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-attendance-body">
+                                <tr>
+                                    <td colspan="8" class="text-center py-4 text-muted">Please select an event above to load student attendance list.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Admin Engine -->
+    <script src="js/admin.js"></script>
+</body>
+</html>

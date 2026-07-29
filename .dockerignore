@@ -1,0 +1,14 @@
+target/
+.git/
+.github/
+.vscode/
+.agents/
+.gemini/
+*.log
+Dockerfile
+docker-compose.yml
+.env
+README.md
+task.md
+walkthrough.md
+implementation_plan.md

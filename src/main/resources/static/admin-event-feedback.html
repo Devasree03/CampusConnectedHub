@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Feedback Portal - Campus Connect Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="admin-dashboard.html">
+                <i class="bi bi-mortarboard-fill text-gold me-2 fs-3"></i>
+                <span class="fw-bold tracking-tight">CAMPUS <span class="text-gold">CONNECT HUB</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item ms-2 dropdown">
+                        <a class="nav-link dropdown-toggle text-gold px-3 fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="nav-user-dropdown">
+                            <i class="bi bi-person-circle me-1"></i> Admin Portal
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2 text-primary"></i> Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#" id="nav-logout"><i class="bi bi-box-arrow-left me-2"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar d-flex flex-column py-4">
+            <div class="px-4 mb-4">
+                <h5 class="text-gold mb-0"><i class="bi bi-shield-lock-fill me-2"></i>Admin Console</h5>
+                <span class="small text-muted" id="sidebar-admin-name">admin@campusconnect.edu</span>
+            </div>
+            <div class="nav flex-column nav-pills w-100">
+                <a class="nav-link" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+                <a class="nav-link" href="admin-events.html"><i class="bi bi-calendar-event me-2"></i> Manage Events</a>
+                <a class="nav-link" href="admin-attendance.html"><i class="bi bi-check2-square me-2"></i> Attendance</a>
+                <a class="nav-link" href="admin-clubs.html"><i class="bi bi-people me-2"></i> Manage Clubs</a>
+                <a class="nav-link" href="admin-announcements.html"><i class="bi bi-megaphone me-2"></i> Announcements</a>
+                <a class="nav-link" href="admin-opportunities.html"><i class="bi bi-briefcase me-2"></i> Opportunities</a>
+                <a class="nav-link" href="admin-users.html"><i class="bi bi-person-gear me-2"></i> Manage Users</a>
+                <a class="nav-link" href="admin-dept-admins.html" id="side-link-dept-admins"><i class="bi bi-shield-lock me-2"></i> Dept Admins</a>
+                <a class="nav-link" href="admin-event-approvals.html" id="side-link-event-approvals"><i class="bi bi-check-circle-fill me-2"></i> Event Approvals</a>
+                <a class="nav-link active" href="admin-event-feedback.html" id="side-link-event-feedback"><i class="bi bi-star-fill me-2"></i> Event Feedback</a>
+                <a class="nav-link text-danger mt-auto" href="#" onclick="logoutAdmin(); return false;"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
+            </div>
+        </aside>
+        
+        <!-- Content -->
+        <main class="dashboard-content w-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="text-dark-blue fw-extrabold mb-1"><i class="bi bi-star-fill text-gold me-2"></i>Event Feedback & Ratings</h2>
+                    <p class="text-muted mb-0">Monitor average event performance rating metrics and student evaluation feedback comments.</p>
+                </div>
+            </div>
+
+            <!-- Search bar -->
+            <div class="card border-0 shadow-sm rounded-lg mb-4">
+                <div class="card-body py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-12">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="search-feedback-events" placeholder="Search events by title or venue...">
+                                <button class="btn btn-gold" id="btn-search-feedback-events"><i class="bi bi-search"></i> Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Table -->
+            <div class="card border-0 shadow-sm rounded-lg">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Event Title</th>
+                                    <th>Department</th>
+                                    <th>Date</th>
+                                    <th>Average Rating</th>
+                                    <th>Reviews Count</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-feedback-events-body">
+                                <tr>
+                                    <td colspan="7" class="text-center py-4"><div class="spinner-border text-primary"></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 py-3" id="feedback-events-pagination-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Feedbacks Log Modal -->
+    <div class="modal fade" id="modal-feedback-logs" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark-blue text-white">
+                    <h5 class="modal-title fw-bold text-gold"><i class="bi bi-chat-left-text me-2"></i>Feedback Reviews</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" style="max-height: 70vh; overflow-y: auto;">
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-dark-blue" id="modal-feedback-event-title">Event Title</h5>
+                        <p class="text-muted small mb-0" id="modal-feedback-event-meta">Avg Rating: - | Total Count: -</p>
+                    </div>
+                    <hr>
+                    <div id="modal-feedback-list-container" class="d-flex flex-column gap-3">
+                        <!-- Dynamic Feedbacks -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification container -->
+    <div class="toast-container">
+        <div class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" id="app-toast">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message">
+                    Notification text.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-blue-secondary text-white py-4 mt-auto">
+        <div class="container text-center">
+            <div class="mb-2">
+                <i class="bi bi-mortarboard-fill text-gold fs-3 me-2"></i>
+                <span class="fw-bold fs-5">CAMPUS CONNECT HUB</span>
+            </div>
+            <p class="small text-light opacity-50 mb-0">Connecting Campus. Creating Opportunities. © 2026 Campus Connected Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Admin Engine -->
+    <script src="js/admin.js"></script>
+    <script>
+        initEventFeedbackPage();
+    </script>
+</body>
+</html>

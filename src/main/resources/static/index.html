@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect Hub - Connecting Campus. Creating Opportunities.</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#/home">
+                <i class="bi bi-mortarboard-fill text-gold me-2 fs-3"></i>
+                <span class="fw-bold tracking-tight">CAMPUS <span class="text-gold">CONNECT HUB</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#/home" id="nav-home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#/events" id="nav-events">Events</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#/clubs" id="nav-clubs">Clubs</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#/announcements" id="nav-announcements">Announcements</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#/opportunities" id="nav-opportunities">Opportunities</a></li>
+                    
+                    <!-- Guest Links -->
+                    <li class="nav-item ms-2 guest-only"><a class="btn btn-outline-gold px-4 btn-sm" href="#/login"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a></li>
+                    
+                    <!-- Authenticated Links -->
+                    
+                    <li class="nav-item ms-2 auth-only dropdown">
+                        <a class="nav-link dropdown-toggle text-gold px-3 fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="nav-user-dropdown">
+                            <i class="bi bi-person-circle me-1"></i> Account
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2" href="#/dashboard" id="dropdown-dashboard"><i class="bi bi-speedometer2 me-2 text-primary"></i> Dashboard</a></li>
+                            <li><a class="dropdown-item py-2" href="#/profile" id="dropdown-profile"><i class="bi bi-person-bounding-box me-2 text-primary"></i> My Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#" id="nav-logout"><i class="bi bi-box-arrow-left me-2"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Container -->
+    <main id="app-viewport">
+        <!-- Views will load dynamically inside here -->
+        <div class="d-flex justify-content-center align-items-center my-5 py-5" id="view-loader">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Dynamic View Templates (Hidden inside DOM until rendered) -->
+    
+    <!-- 1. LANDING PAGE VIEW -->
+    <template id="tpl-home">
+        <div>
+            <!-- Hero Section -->
+            <section class="hero-section text-center text-md-start">
+                <div class="container">
+                    <div class="row align-items-center py-4">
+                        <div class="col-md-7">
+                            <h1 class="display-4 fw-extrabold mb-3 text-white">Connecting Campus.<br><span class="text-gold">Creating Opportunities.</span></h1>
+                            <p class="lead mb-4 text-light opacity-90">Discover Events, Join Clubs, Stay Updated. The centralized college management portal built for student development and activity hub.</p>
+                            <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-3">
+                                <a href="#/register" class="btn btn-gold btn-lg px-4 guest-only">Get Started</a>
+                                <a href="#/dashboard" class="btn btn-gold btn-lg px-4 auth-only">Go to Dashboard</a>
+                                <a href="#/events" class="btn btn-outline-gold btn-lg px-4">Explore Events</a>
+                            </div>
+                        </div>
+                        <div class="col-md-5 d-none d-md-block text-center">
+                            <i class="bi bi-people-fill text-gold" style="font-size: 14rem; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Cards bar -->
+            <section class="py-4 bg-white border-bottom">
+                <div class="container">
+                    <div class="row g-4 text-center justify-content-center">
+                        <div class="col-md-4 col-lg-2">
+                            <div class="p-2">
+                                <i class="bi bi-window-stack text-gold fs-2"></i>
+                                <h6 class="mt-2 mb-1 fw-bold text-dark-blue">Centralized Platform</h6>
+                                <p class="small text-muted mb-0">Events, clubs, announcements in one place.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <div class="p-2">
+                                <i class="bi bi-bell-fill text-gold fs-2"></i>
+                                <h6 class="mt-2 mb-1 fw-bold text-dark-blue">Stay Updated</h6>
+                                <p class="small text-muted mb-0">Real-time alerts and campus schedules.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <div class="p-2">
+                                <i class="bi bi-people-fill text-gold fs-2"></i>
+                                <h6 class="mt-2 mb-1 fw-bold text-dark-blue">Get Involved</h6>
+                                <p class="small text-muted mb-0">Join clubs and enhance skills.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <div class="p-2">
+                                <i class="bi bi-lock-fill text-gold fs-2"></i>
+                                <h6 class="mt-2 mb-1 fw-bold text-dark-blue">Secure & Reliable</h6>
+                                <p class="small text-muted mb-0">Role-based student / admin authentication.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Events Section -->
+            <section class="py-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="text-dark-blue"><i class="bi bi-calendar-event-fill text-gold me-2"></i>Upcoming Events</h2>
+                        <a href="#/events" class="text-decoration-none fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="row g-4" id="home-events-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Clubs Section -->
+            <section class="py-5 bg-white">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="text-dark-blue"><i class="bi bi-bookmark-star-fill text-gold me-2"></i>Popular Clubs</h2>
+                        <a href="#/clubs" class="text-decoration-none fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="row g-4" id="home-clubs-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Latest Announcements Section -->
+            <section class="py-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="text-dark-blue"><i class="bi bi-megaphone-fill text-gold me-2"></i>Latest Announcements</h2>
+                        <a href="#/announcements" class="text-decoration-none fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="row g-4" id="home-announcements-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <!-- 2. LOGIN VIEW -->
+    <template id="tpl-login">
+        <div class="container auth-wrapper">
+            <div class="auth-card shadow-lg">
+                <div class="auth-header">
+                    <div class="auth-logo"><i class="bi bi-mortarboard-fill"></i> Welcome Back!</div>
+                    <p class="text-muted">Login to your Campus Account</p>
+                </div>
+                <form id="form-login">
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="login-email" placeholder="name@campus.edu" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <label for="login-password" class="form-label">Password</label>
+                            <a href="#" onclick="alert('Demo placeholder: Admin details are pre-seeded in database. Standard passwords is: Admin@123 / Student@123'); return false;" class="small text-decoration-none">Forgot Password?</a>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                            <input type="password" class="form-control" id="login-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="login-remember">
+                        <label class="form-check-label text-muted small" for="login-remember">Remember Me</label>
+                    </div>
+                    <button type="submit" class="btn btn-gold w-100 py-2.5 fw-semibold mb-3 bg-dark-blue text-white"><i class="bi bi-box-arrow-in-right me-2"></i>Login</button>
+                    <p class="text-center text-muted mb-0 small">Don't have an account? <a href="#/register" class="text-decoration-none fw-bold">Register Now</a></p>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- 3. REGISTER VIEW -->
+    <template id="tpl-register">
+        <div class="container auth-wrapper">
+            <div class="auth-card shadow-lg">
+                <div class="auth-header">
+                    <div class="auth-logo"><i class="bi bi-mortarboard-fill"></i> Join Campus Hub</div>
+                    <p class="text-muted">Register your student details</p>
+                </div>
+                <form id="form-register">
+                    <div class="mb-3">
+                        <label for="register-name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="register-name" placeholder="Raghavi" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="register-email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="register-email" placeholder="raghavi@campusconnect.edu" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="register-dept" class="form-label">Department</label>
+                        <select class="form-select" id="register-dept" required>
+                            <option value="" disabled selected>Select Department</option>
+                            <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics & Communication">Electronics & Communication</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="register-year" class="form-label">Year of Study</label>
+                        <select class="form-select" id="register-year" required>
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="register-password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="register-password" placeholder="Min 6 characters" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="register-confirm" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="register-confirm" placeholder="Match password" required>
+                    </div>
+                    <button type="submit" class="btn btn-gold w-100 py-2.5 fw-semibold mb-3 bg-dark-blue text-white"><i class="bi bi-person-plus-fill me-2"></i>Register</button>
+                    <p class="text-center text-muted mb-0 small">Already have an account? <a href="#/login" class="text-decoration-none fw-bold">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- 4. EVENTS VIEW -->
+    <template id="tpl-events">
+        <div class="container py-5">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-5">
+                    <h2 class="text-dark-blue fw-extrabold mb-1"><i class="bi bi-calendar-event text-gold me-2"></i>Campus Events</h2>
+                    <p class="text-muted mb-0">Discover and participate in college seminars, tech fests, and workshops.</p>
+                </div>
+                <div class="col-md-7 mt-3 mt-md-0">
+                    <div class="input-group shadow-sm">
+                        <input type="text" class="form-control" id="search-events" placeholder="Search title, description, category...">
+                        <button class="btn btn-gold" id="btn-search-events"><i class="bi bi-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Events Filters Row -->
+            <div class="card border-0 shadow-sm mb-4 p-3 bg-light rounded-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-4 col-sm-6">
+                        <label class="form-label small fw-bold mb-1"><i class="bi bi-tag me-1"></i>Category</label>
+                        <select class="form-select form-select-sm" id="filter-event-category">
+                            <option value="All">All Categories</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Tech Fest">Tech Fest</option>
+                            <option value="Seminar">Seminar</option>
+                            <option value="Competition">Competition</option>
+                            <option value="Cultural">Cultural</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <label class="form-label small fw-bold mb-1"><i class="bi bi-clock-history me-1"></i>Status</label>
+                        <select class="form-select form-select-sm" id="filter-event-status">
+                            <option value="All">All Statuses</option>
+                            <option value="Upcoming">Upcoming</option>
+                            <option value="Ongoing">Ongoing</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <label class="form-label small fw-bold mb-1"><i class="bi bi-calendar-date me-1"></i>Date</label>
+                        <input type="date" class="form-control form-control-sm" id="filter-event-date">
+                    </div>
+                    <div class="col-md-1 col-sm-6 d-flex align-items-end">
+                        <button class="btn btn-outline-secondary btn-sm w-100" id="btn-clear-events-filter" title="Clear Filters"><i class="bi bi-x-lg"></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="events-list-container">
+                <!-- Loaded dynamically -->
+            </div>
+            
+            <div class="d-flex justify-content-center mt-5" id="events-pagination-container">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </template>
+
+    <!-- 5. EVENT DETAILS VIEW -->
+    <template id="tpl-event-detail">
+        <div class="container py-5">
+            <a href="#/events" class="btn btn-outline-secondary mb-4"><i class="bi bi-arrow-left"></i> Back to Events</a>
+            <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                <div class="detail-header" id="event-detail-header">
+                    <!-- Dynamic -->
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p class="text-main mb-4" id="event-detail-desc" style="white-space: pre-line; line-height: 1.7;"></p>
+                            
+                            <!-- Event Feedback & Review section -->
+                            <div class="feedback-container mt-5 pt-4 border-top">
+                                <h4 class="fw-extrabold text-dark-blue mb-3">
+                                    <i class="bi bi-star-fill text-gold me-2"></i>Event Reviews 
+                                    <span class="fs-6 text-muted fw-normal" id="event-detail-average-rating-label"></span>
+                                </h4>
+                                
+                                <!-- Student Feedback Submission / Edit Form -->
+                                <div id="feedback-submission-area" class="card border-0 shadow-sm p-4 bg-light rounded-lg mb-4" style="display: none;">
+                                    <h5 class="fw-bold text-dark-blue mb-3" id="feedback-form-title">Submit Your Feedback</h5>
+                                    <form id="form-submit-feedback">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold">Your Rating <span class="text-danger">*</span></label>
+                                            <div class="rating-stars d-flex gap-2 fs-2 cursor-pointer text-secondary" id="feedback-stars" style="cursor: pointer;">
+                                                <i class="bi bi-star" data-rating="1" onclick="selectFeedbackRating(1)"></i>
+                                                <i class="bi bi-star" data-rating="2" onclick="selectFeedbackRating(2)"></i>
+                                                <i class="bi bi-star" data-rating="3" onclick="selectFeedbackRating(3)"></i>
+                                                <i class="bi bi-star" data-rating="4" onclick="selectFeedbackRating(4)"></i>
+                                                <i class="bi bi-star" data-rating="5" onclick="selectFeedbackRating(5)"></i>
+                                            </div>
+                                            <input type="hidden" id="feedback-rating-value" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="feedback-comment" class="form-label fw-semibold">Your Comments (Optional)</label>
+                                            <textarea class="form-control" id="feedback-comment" rows="3" placeholder="Share your experience or suggestions..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-gold bg-dark-blue text-white px-4 fw-semibold" id="btn-submit-feedback">Submit Feedback</button>
+                                    </form>
+                                </div>
+
+                                <!-- Feedback List -->
+                                <div id="event-feedbacks-list" class="d-flex flex-column gap-3">
+                                    <div class="text-muted small">No feedback reviews available yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 border-start-md">
+                            <h4 class="fw-bold mb-3">Event Details</h4>
+                            <dl class="details-list">
+                                <dt><i class="bi bi-calendar me-2"></i>Date & Time</dt>
+                                <dd id="event-detail-date"></dd>
+                                
+                                <dt><i class="bi bi-geo-alt me-2"></i>Venue</dt>
+                                <dd id="event-detail-venue"></dd>
+                                
+                                <dt><i class="bi bi-person-badge me-2"></i>Organizer</dt>
+                                <dd id="event-detail-organizer"></dd>
+                                
+                                <dt><i class="bi bi-people me-2"></i>Registered Students</dt>
+                                <dd id="event-detail-registrations"></dd>
+                            </dl>
+                            <hr>
+                            <div id="event-detail-action-container">
+                                <!-- Dynamic Register button -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 6. CLUBS VIEW -->
+    <template id="tpl-clubs">
+        <div class="container py-5">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-5">
+                    <h2 class="text-dark-blue fw-extrabold mb-1"><i class="bi bi-people text-gold me-2"></i>Campus Clubs</h2>
+                    <p class="text-muted mb-0">Join student organizations, collaborate, and enhance your skills.</p>
+                </div>
+                <div class="col-md-7 mt-3 mt-md-0">
+                    <div class="input-group shadow-sm">
+                        <input type="text" class="form-control" id="search-clubs" placeholder="Search club name or description...">
+                        <button class="btn btn-gold" id="btn-search-clubs"><i class="bi bi-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clubs Filter Row -->
+            <div class="card border-0 shadow-sm mb-4 p-3 bg-light rounded-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold mb-1"><i class="bi bi-tags me-1"></i>Category</label>
+                        <select class="form-select form-select-sm" id="filter-club-category">
+                            <option value="All">All Categories</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Robotics">Robotics</option>
+                            <option value="Creative">Creative</option>
+                            <option value="Sports">Sports</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 offset-md-4 text-end">
+                        <button class="btn btn-outline-secondary btn-sm w-100 mt-md-4" id="btn-clear-clubs-filter"><i class="bi bi-x-lg"></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="clubs-list-container">
+                <!-- Loaded dynamically -->
+            </div>
+            
+            <div class="d-flex justify-content-center mt-5" id="clubs-pagination-container">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </template>
+
+    <!-- 7. ANNOUNCEMENTS VIEW -->
+    <template id="tpl-announcements">
+        <div class="container py-5">
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <h2 class="text-dark-blue fw-extrabold mb-1"><i class="bi bi-megaphone text-gold me-2"></i>Campus Announcements</h2>
+                    <p class="text-muted mb-0">Stay informed with the latest updates, exam tables, and official circulars.</p>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <div class="input-group shadow-sm">
+                        <input type="text" class="form-control" id="search-announcements" placeholder="Search circulars by keywords...">
+                        <button class="btn btn-gold" id="btn-search-announcements"><i class="bi bi-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="announcements-list-container">
+                <!-- Loaded dynamically -->
+            </div>
+            
+            <div class="d-flex justify-content-center mt-5" id="announcements-pagination-container">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </template>
+
+    <!-- 8. OPPORTUNITIES VIEW -->
+    <template id="tpl-opportunities">
+        <div class="container py-5">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-5">
+                    <h2 class="text-dark-blue fw-extrabold mb-1"><i class="bi bi-briefcase text-gold me-2"></i>Opportunities</h2>
+                    <p class="text-muted mb-0">Internships, placement recruitments, hackathons, and design challenges.</p>
+                </div>
+                <div class="col-md-7 mt-3 mt-md-0">
+                    <div class="input-group shadow-sm">
+                        <input type="text" class="form-control" id="search-opportunities" placeholder="Search title, description, company...">
+                        <button class="btn btn-gold" id="btn-search-opportunities"><i class="bi bi-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opportunities Filter Row -->
+            <div class="card border-0 shadow-sm mb-4 p-3 bg-light rounded-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-5">
+                        <label class="form-label small fw-bold mb-1"><i class="bi bi-bookmark me-1"></i>Opportunity Type</label>
+                        <select class="form-select form-select-sm" id="filter-opportunity-cat">
+                            <option value="All">All Types</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Placement">Placement</option>
+                            <option value="Hackathon">Hackathon</option>
+                            <option value="Competition">Competition</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label small fw-bold mb-1"><i class="bi bi-building me-1"></i>Company Name</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-opportunity-company" placeholder="Filter by company name...">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-outline-secondary btn-sm w-100 mt-md-4" id="btn-clear-opportunities-filter"><i class="bi bi-x-lg"></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="opportunities-list-container">
+                <!-- Loaded dynamically -->
+            </div>
+            
+            <div class="d-flex justify-content-center mt-5" id="opportunities-pagination-container">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </template>
+
+    <!-- 9. STUDENT DASHBOARD VIEW -->
+    <template id="tpl-student-dashboard">
+        <div class="dashboard-wrapper">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar d-flex flex-column py-4">
+                <div class="px-4 mb-4">
+                    <h5 class="text-gold mb-0"><i class="bi bi-mortarboard-fill me-2"></i>Student Portal</h5>
+                    <span class="small text-muted" id="sidebar-student-name">raghavi@campusconnect.edu</span>
+                </div>
+                <div class="nav flex-column nav-pills w-100">
+                    <a class="nav-link active" href="#/dashboard" id="side-dashboard"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+                    <a class="nav-link" href="#/events" id="side-events"><i class="bi bi-calendar-event me-2"></i> Events</a>
+                    <a class="nav-link" href="#/announcements" id="side-announcements"><i class="bi bi-megaphone me-2"></i> Announcements</a>
+                    <a class="nav-link" href="#" id="side-resources" onclick="alert('Study Resources feature is coming soon!'); return false;"><i class="bi bi-book me-2"></i> Study Resources</a>
+                    <a class="nav-link" href="#/clubs" id="side-clubs"><i class="bi bi-people me-2"></i> Clubs</a>
+                    <a class="nav-link" href="#/opportunities" id="side-opportunities"><i class="bi bi-briefcase me-2"></i> Opportunities</a>
+                    <a class="nav-link" href="#/profile" id="side-profile"><i class="bi bi-person-circle me-2"></i> Profile</a>
+                    <a class="nav-link text-warning d-none" href="admin-dashboard.html" id="side-admin"><i class="bi bi-shield-lock-fill me-2"></i> Admin</a>
+                    <a class="nav-link text-danger mt-auto" href="#" onclick="localStorage.clear(); window.location.reload(); return false;"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
+                </div>
+            </aside>
+            
+            <!-- Content -->
+            <main class="dashboard-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="text-dark-blue fw-extrabold mb-1" id="student-dashboard-welcome">Hello, Raghavi 👋</h2>
+                        <p class="text-muted mb-0">Welcome back! Here is a summary of your campus activity details.</p>
+                    </div>
+                </div>
+                
+                <!-- Stats Row -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="stat-student-events">0</div>
+                            <div class="stats-label">Registered Events</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="stat-student-clubs">0</div>
+                            <div class="stats-label">Joined Clubs</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="stat-student-announcements">0</div>
+                            <div class="stats-label">Announcements</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="stat-student-opportunities">0</div>
+                            <div class="stats-label">Opportunities</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inner Dashboard Panels -->
+                <div class="row g-4">
+                    <!-- Column Left: Registered Events & Clubs -->
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm rounded-lg mb-4">
+                            <div class="card-header bg-white py-3">
+                                <h5 class="mb-0 text-dark-blue fw-bold"><i class="bi bi-calendar-check text-gold me-2"></i>My Registered Events</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Event Name</th>
+                                                <th>Date & Venue</th>
+                                                <th>Attendance Status</th>
+                                                <th class="text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="student-events-table-body">
+                                            <!-- Dynamic -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card border-0 shadow-sm rounded-lg">
+                            <div class="card-header bg-white py-3">
+                                <h5 class="mb-0 text-dark-blue fw-bold"><i class="bi bi-people-fill text-gold me-2"></i>Joined Clubs</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Club Name</th>
+                                                <th>Members count</th>
+                                                <th class="text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="student-clubs-table-body">
+                                            <!-- Dynamic -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Column Right: Announcements -->
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm rounded-lg h-100">
+                            <div class="card-header bg-white py-3">
+                                <h5 class="mb-0 text-dark-blue fw-bold"><i class="bi bi-bell text-gold me-2"></i>Recent Bulletins</h5>
+                            </div>
+                            <div class="card-body p-3">
+                                <div class="list-group list-group-flush" id="student-dashboard-announcements">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </template>
+
+    <!-- 9.5 STUDENT PROFILE VIEW -->
+    <template id="tpl-profile">
+        <div class="container py-5">
+            <!-- Profile Banner / Header Card -->
+            <div class="card border-0 shadow-sm rounded-lg overflow-hidden mb-4">
+                <div class="bg-dark-blue p-4 p-md-5 text-white position-relative">
+                    <div class="row align-items-center">
+                        <div class="col-auto position-relative">
+                            <div class="profile-photo-wrapper position-relative">
+                                <img id="profile-img-preview" src="https://ui-avatars.com/api/?name=Student&background=0b1c3a&color=f5b800&size=128" alt="Profile Photo" class="rounded-circle border border-4 border-gold object-fit-cover shadow" style="width: 130px; height: 130px;" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Student&background=0b1c3a&color=f5b800&size=128';">
+                                <label for="profile-photo-input" class="profile-photo-upload-badge shadow-sm" title="Upload Photo">
+                                    <i class="bi bi-camera-fill"></i>
+                                </label>
+                                <input type="file" id="profile-photo-input" accept="image/png, image/jpeg, image/jpg" class="d-none">
+                            </div>
+                        </div>
+                        <div class="col mt-3 mt-md-0">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                                <div>
+                                    <h2 class="fw-bold mb-1 text-white" id="header-profile-name">Student Name</h2>
+                                    <p class="text-light opacity-75 mb-1" id="header-profile-dept-year"><i class="bi bi-mortarboard me-1 text-gold"></i> Department | Year</p>
+                                    <span class="badge bg-gold text-dark-blue fw-semibold" id="header-profile-reg">Reg: N/A</span>
+                                </div>
+                                <div>
+                                    <button class="btn btn-gold btn-sm px-3" id="btn-toggle-edit"><i class="bi bi-pencil-square me-1"></i> Edit Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Content Form -->
+            <form id="form-profile">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card border-0 shadow-sm rounded-lg mb-4">
+                            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 text-dark-blue fw-bold"><i class="bi bi-person-lines-fill text-gold me-2"></i>Student Details</h5>
+                                <span class="badge bg-light text-muted border">Profile Details</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="profile-fullName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control profile-field" id="profile-fullName" required disabled>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profile-email" class="form-label fw-semibold">Email Address <span class="badge bg-secondary ms-1">Read Only</span></label>
+                                        <input type="email" class="form-control bg-light" id="profile-email" readonly disabled>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profile-registerNumber" class="form-label fw-semibold">Register Number <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control profile-field" id="profile-registerNumber" placeholder="e.g. REG2023IT001" required disabled>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profile-department" class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+                                        <select class="form-select profile-field" id="profile-department" required disabled>
+                                            <option value="" disabled selected>Select Department</option>
+                                            <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                                            <option value="Information Technology">Information Technology</option>
+                                            <option value="Electronics & Communication">Electronics & Communication</option>
+                                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                            <option value="Civil Engineering">Civil Engineering</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profile-yearOfStudy" class="form-label fw-semibold">Year of Study <span class="text-danger">*</span></label>
+                                        <select class="form-select profile-field" id="profile-yearOfStudy" required disabled>
+                                            <option value="" disabled selected>Select Year</option>
+                                            <option value="1st Year">1st Year</option>
+                                            <option value="2nd Year">2nd Year</option>
+                                            <option value="3rd Year">3rd Year</option>
+                                            <option value="4th Year">4th Year</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profile-phoneNumber" class="form-label fw-semibold">Phone Number</label>
+                                        <input type="tel" class="form-control profile-field" id="profile-phoneNumber" placeholder="10-digit mobile number" disabled>
+                                        <div class="form-text">e.g. 9876543210</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save & Action Controls -->
+                        <div class="card border-0 shadow-sm rounded-lg bg-light d-none" id="profile-actions-card">
+                            <div class="card-body p-3 d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-outline-secondary px-4 py-2 fw-semibold" id="btn-cancel-edit">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-gold px-4 py-2 fw-semibold bg-dark-blue text-white" id="btn-save-profile">
+                                    <i class="bi bi-check-circle-fill me-1"></i> Save Changes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </template>
+
+    <!-- 10. ADMIN DASHBOARD VIEW -->
+    <template id="tpl-admin-dashboard">
+        <div class="dashboard-wrapper">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar d-flex flex-column py-4">
+                <div class="px-4 mb-4">
+                    <h5 class="text-gold mb-0"><i class="bi bi-shield-lock-fill me-2"></i>Admin Console</h5>
+                    <span class="small text-muted" id="sidebar-admin-name">admin@campusconnect.edu</span>
+                </div>
+                <div class="nav flex-column nav-pills w-100" id="admin-pills-tab">
+                    <a class="nav-link active" id="pill-admin-dashboard" href="#/dashboard"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+                    <a class="nav-link" id="pill-manage-events" href="#/dashboard" onclick="switchAdminTab('events'); return false;"><i class="bi bi-calendar-event me-2"></i> Manage Events</a>
+                    <a class="nav-link" id="pill-manage-clubs" href="#/dashboard" onclick="switchAdminTab('clubs'); return false;"><i class="bi bi-people me-2"></i> Manage Clubs</a>
+                    <a class="nav-link" id="pill-manage-announcements" href="#/dashboard" onclick="switchAdminTab('announcements'); return false;"><i class="bi bi-megaphone me-2"></i> Announcements</a>
+                    <a class="nav-link" id="pill-manage-opportunities" href="#/dashboard" onclick="switchAdminTab('opportunities'); return false;"><i class="bi bi-briefcase me-2"></i> Opportunities</a>
+                    <a class="nav-link" id="pill-manage-users" href="#/dashboard" onclick="switchAdminTab('users'); return false;"><i class="bi bi-person-gear me-2"></i> Manage Users</a>
+                    <a class="nav-link text-danger mt-auto" href="#" onclick="localStorage.clear(); window.location.reload(); return false;"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
+                </div>
+            </aside>
+            
+            <!-- Content -->
+            <main class="dashboard-content w-100">
+                <!-- PANEL 1: MAIN METRICS -->
+                <div id="admin-panel-dashboard">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="text-dark-blue fw-extrabold mb-1">Admin Dashboard</h2>
+                            <p class="text-muted mb-0">System health, quick administrative commands, and campus analytics metrics.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Row -->
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stats-card">
+                                <div class="stats-number" id="stat-admin-events">0</div>
+                                <div class="stats-label">Total Events</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stats-card">
+                                <div class="stats-number" id="stat-admin-clubs">0</div>
+                                <div class="stats-label">Total Clubs</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stats-card">
+                                <div class="stats-number" id="stat-admin-announcements">0</div>
+                                <div class="stats-label">Announcements</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stats-card">
+                                <div class="stats-number" id="stat-admin-users">0</div>
+                                <div class="stats-label">Registered Users</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Action Buttons -->
+                    <div class="card border-0 shadow-sm rounded-lg mb-5">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-dark-blue fw-bold"><i class="bi bi-lightning-fill text-gold me-2"></i>Quick Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-primary px-4 py-2 fw-semibold" onclick="showCreateEventModal()"><i class="bi bi-calendar-plus me-2"></i>Create Event</button>
+                                <button class="btn btn-success px-4 py-2 fw-semibold" onclick="showCreateClubModal()"><i class="bi bi-people-fill me-2"></i>Create Club</button>
+                                <button class="btn btn-warning text-white px-4 py-2 fw-semibold" onclick="showCreateAnnouncementModal()"><i class="bi bi- megaphone-fill me-2"></i>Post Announcement</button>
+                                <button class="btn btn-info text-white px-4 py-2 fw-semibold" onclick="showCreateOpportunityModal()"><i class="bi bi-briefcase-fill me-2"></i>Create Opportunity</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: MANAGE EVENTS -->
+                <div id="admin-panel-events" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="text-dark-blue fw-bold"><i class="bi bi-calendar-event text-gold me-2"></i>Event Management</h4>
+                        <button class="btn btn-primary" onclick="showCreateEventModal()"><i class="bi bi-plus-lg"></i> Create Event</button>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Title</th>
+                                            <th>Venue</th>
+                                            <th>Date & Time</th>
+                                            <th>Registrations</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-events-table-body">
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: MANAGE CLUBS -->
+                <div id="admin-panel-clubs" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="text-dark-blue fw-bold"><i class="bi bi-people text-gold me-2"></i>Club Management</h4>
+                        <button class="btn btn-success" onclick="showCreateClubModal()"><i class="bi bi-plus-lg"></i> Create Club</button>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Club Name</th>
+                                            <th>Description</th>
+                                            <th>Members Count</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-clubs-table-body">
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 4: MANAGE ANNOUNCEMENTS -->
+                <div id="admin-panel-announcements" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="text-dark-blue fw-bold"><i class="bi bi-megaphone text-gold me-2"></i>Announcement Management</h4>
+                        <button class="btn btn-warning text-white" onclick="showCreateAnnouncementModal()"><i class="bi bi-plus-lg"></i> Post Announcement</button>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Announcement Title</th>
+                                            <th>Date Created</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-announcements-table-body">
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 5: MANAGE OPPORTUNITIES -->
+                <div id="admin-panel-opportunities" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="text-dark-blue fw-bold"><i class="bi bi-briefcase text-gold me-2"></i>Opportunity Management</h4>
+                        <button class="btn btn-info text-white" onclick="showCreateOpportunityModal()"><i class="bi bi-plus-lg"></i> Create Opportunity</button>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Opportunity Title</th>
+                                            <th>Category</th>
+                                            <th>Deadline Date</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-opportunities-table-body">
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 6: MANAGE USERS -->
+                <div id="admin-panel-users" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="text-dark-blue fw-bold"><i class="bi bi-person-gear text-gold me-2"></i>Registered User Management</h4>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Full Name</th>
+                                            <th>Email</th>
+                                            <th>Department</th>
+                                            <th>Role</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-users-table-body">
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </template>
+
+    <!-- 11. PROFILE VIEW -->
+    <template id="tpl-profile">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                        <div class="detail-header text-center">
+                            <i class="bi bi-person-bounding-box text-gold" style="font-size: 5rem;"></i>
+                            <h3 class="mt-3 text-white" id="profile-card-name">Student Profile</h3>
+                            <p class="text-light opacity-75 mb-0" id="profile-card-role">ROLE_STUDENT</p>
+                        </div>
+                        <div class="card-body p-4 bg-white">
+                            <form id="form-profile-update">
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small fw-bold">Email Address (Non-editable)</label>
+                                    <input type="email" class="form-control bg-light" id="profile-email" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="profile-name" class="form-label fw-bold">Full Name</label>
+                                    <input type="text" class="form-control" id="profile-name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="profile-dept" class="form-label fw-bold">Department</label>
+                                    <select class="form-select" id="profile-dept" required>
+                                        <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                                        <option value="Information Technology">Information Technology</option>
+                                        <option value="Electronics & Communication">Electronics & Communication</option>
+                                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                        <option value="Civil Engineering">Civil Engineering</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="profile-year" class="form-label fw-bold">Year</label>
+                                    <select class="form-select" id="profile-year" required>
+                                        <option value="1st Year">1st Year</option>
+                                        <option value="2nd Year">2nd Year</option>
+                                        <option value="3rd Year">3rd Year</option>
+                                        <option value="4th Year">4th Year</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <a href="#/dashboard" class="btn btn-outline-secondary px-4"><i class="bi bi-arrow-left"></i> Dashboard</a>
+                                    <button type="submit" class="btn btn-gold bg-dark-blue text-white px-5"><i class="bi bi-check-lg me-2"></i>Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+
+    <!-- Modals for Admin Dashboard Actions -->
+
+    <!-- Event Modal -->
+    <div class="modal fade" id="modal-event" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-dark-blue text-white">
+                    <h5 class="modal-title text-gold" id="modal-event-title">Create Event</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form-modal-event">
+                    <input type="hidden" id="modal-event-id">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="modal-event-name" class="form-label">Event Title</label>
+                            <input type="text" class="form-control" id="modal-event-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-event-desc" class="form-label">Description</label>
+                            <textarea class="form-control" id="modal-event-desc" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-event-date" class="form-label">Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="modal-event-date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-event-venue" class="form-label">Venue</label>
+                            <input type="text" class="form-control" id="modal-event-venue" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-gold bg-dark-blue text-white">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Club Modal -->
+    <div class="modal fade" id="modal-club" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-dark-blue text-white">
+                    <h5 class="modal-title text-gold" id="modal-club-title">Create Club</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form-modal-club">
+                    <input type="hidden" id="modal-club-id">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="modal-club-name" class="form-label">Club Name</label>
+                            <input type="text" class="form-control" id="modal-club-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-club-desc" class="form-label">Description</label>
+                            <textarea class="form-control" id="modal-club-desc" rows="4" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-gold bg-dark-blue text-white">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div class="modal fade" id="modal-announcement" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-dark-blue text-white">
+                    <h5 class="modal-title text-gold" id="modal-announcement-title">Post Announcement</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form-modal-announcement">
+                    <input type="hidden" id="modal-announcement-id">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="modal-announcement-name" class="form-label">Announcement Title</label>
+                            <input type="text" class="form-control" id="modal-announcement-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-announcement-msg" class="form-label">Message Content</label>
+                            <textarea class="form-control" id="modal-announcement-msg" rows="5" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-gold bg-dark-blue text-white">Post Notice</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Opportunity Modal -->
+    <div class="modal fade" id="modal-opportunity" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-dark-blue text-white">
+                    <h5 class="modal-title text-gold" id="modal-opportunity-title">Post Opportunity</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form-modal-opportunity">
+                    <input type="hidden" id="modal-opportunity-id">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="modal-opportunity-name" class="form-label">Opportunity Title</label>
+                            <input type="text" class="form-control" id="modal-opportunity-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-opportunity-cat" class="form-label">Category</label>
+                            <select class="form-select" id="modal-opportunity-cat" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Hackathon">Hackathon</option>
+                                <option value="Placement">Placement</option>
+                                <option value="Competition">Competition</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-opportunity-date" class="form-label">Deadline Date</label>
+                            <input type="date" class="form-control" id="modal-opportunity-date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modal-opportunity-desc" class="form-label">Description / Guidelines</label>
+                            <textarea class="form-control" id="modal-opportunity-desc" rows="5" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-gold bg-dark-blue text-white">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Opportunity View Modal for Students -->
+    <div class="modal fade" id="modal-opportunity-view" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-dark-blue text-white">
+                    <h5 class="modal-title text-gold" id="opp-view-title">Opportunity Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <span class="category-tag tag-hackathon mb-2" id="opp-view-badge">Internship</span>
+                    <h4 class="fw-bold mb-3" id="opp-view-name">Opportunity Name</h4>
+                    <p class="text-muted small"><i class="bi bi-calendar2-x me-1"></i> Apply before: <strong class="text-danger" id="opp-view-date">25 Aug 2027</strong></p>
+                    <hr>
+                    <h6 class="fw-bold">Description & Instructions:</h6>
+                    <p id="opp-view-desc" style="white-space: pre-line; line-height: 1.6;"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="#" onclick="alert('Applications are processed via external company link.'); return false;" class="btn btn-gold bg-dark-blue text-white">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Success Modal -->
+    <div class="modal fade" id="modal-success" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <div class="modal-body">
+                    <i class="bi bi-patch-check-fill text-success" style="font-size: 5rem;"></i>
+                    <h3 class="fw-bold mt-3 text-dark-blue">Registration Successful!</h3>
+                    <p class="text-muted" id="modal-success-message">You have successfully registered for the event. Please check the dashboard for schedule updates.</p>
+                    <button type="button" class="btn btn-gold bg-dark-blue text-white px-4 py-2 mt-3" data-bs-dismiss="modal">Excellent</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification container -->
+    <div class="toast-container">
+        <div class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" id="app-toast">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message">
+                    Notification text.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-blue-secondary text-white py-4 mt-auto">
+        <div class="container text-center">
+            <div class="mb-2">
+                <i class="bi bi-mortarboard-fill text-gold fs-3 me-2"></i>
+                <span class="fw-bold fs-5">CAMPUS CONNECT HUB</span>
+            </div>
+            <p class="small text-light opacity-50 mb-0">Connecting Campus. Creating Opportunities. © 2026 Campus Connected Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom SPA Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

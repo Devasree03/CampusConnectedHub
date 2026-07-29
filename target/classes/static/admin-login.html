@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Campus Connect Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-mortarboard-fill text-gold me-2 fs-3"></i>
+                <span class="fw-bold tracking-tight">CAMPUS <span class="text-gold">CONNECT HUB</span></span>
+            </a>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item ms-2"><a class="btn btn-outline-gold px-4 btn-sm" href="index.html#/home"><i class="bi bi-arrow-left me-1"></i> Student Portal</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Viewport -->
+    <main id="app-viewport">
+        <div class="container auth-wrapper">
+            <div class="auth-card shadow-lg">
+                <div class="auth-header">
+                    <div class="auth-logo"><i class="bi bi-shield-lock-fill text-gold me-2"></i>Admin Login</div>
+                    <p class="text-muted">Sign in to Admin Console</p>
+                </div>
+                <form id="form-login">
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">Admin Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="login-email" placeholder="admin@campusconnect.edu" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                            <input type="password" class="form-control" id="login-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold w-100 py-2.5 fw-semibold mb-3 bg-dark-blue text-white"><i class="bi bi-box-arrow-in-right me-2"></i>Login</button>
+                    <p class="text-center text-muted mb-0 small">Protected system. Unauthorized access attempts will be audited.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification container -->
+    <div class="toast-container">
+        <div class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" id="app-toast">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message">
+                    Notification text.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-blue-secondary text-white py-4 mt-auto">
+        <div class="container text-center">
+            <div class="mb-2">
+                <i class="bi bi-mortarboard-fill text-gold fs-3 me-2"></i>
+                <span class="fw-bold fs-5">CAMPUS CONNECT HUB</span>
+            </div>
+            <p class="small text-light opacity-50 mb-0">Connecting Campus. Creating Opportunities. © 2026 Campus Connected Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom SPA Logic -->
+    <script src="js/admin.js"></script>
+    <script>
+        initAdminLogin();
+    </script>
+</body>
+</html>
